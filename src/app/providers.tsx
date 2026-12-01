@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useAuthStore } from '@/stores/auth-store';
 import { useNotificationStore } from '@/stores/notification-store';
 import { getSupabaseClient } from '@/lib/supabase/client';
+import FirebaseAddons from '@/components/firebase/FirebaseAddons';
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const initialize = useAuthStore((s) => s.initialize);
@@ -50,5 +51,10 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     };
   }, [user, addNotification]);
 
-  return <>{children}</>;
+  return (
+    <>
+      <FirebaseAddons />
+      {children}
+    </>
+  );
 }
