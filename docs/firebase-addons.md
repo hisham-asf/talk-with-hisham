@@ -56,9 +56,15 @@ a server route reads their tokens with the Supabase service-role key
 and sends via the **Firebase Admin SDK** (`firebase-admin`, service
 account JSON kept only in Vercel server env). A natural trigger is
 the existing admin-reply flow: after an admin saves a reply to a
-private message, call the notify route. This sending route is a
-follow-up step and is intentionally not included here, so this PR
-stays reviewable and cannot send anything by itself.
+private message, call the notify route. The sending route IS included (`src/app/api/push/send/route.ts`,
+with `src/lib/firebase/admin.ts`): it verifies the caller is the
+admin (Supabase session + `ADMIN_EMAIL` server env), reads the
+recipient's tokens with the service-role client, sends via FCM,
+and deletes dead tokens. It answers 501 until the Firebase Admin
+env (`FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`,
+`FIREBASE_ADMIN_PRIVATE_KEY`) is configured, so merging it changes
+nothing in production by itself. The Settings page also now mounts
+`<EnablePushButton />` in a Notifications section.
 
 ## Service-worker note
 
