@@ -16,12 +16,12 @@ importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js
 importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging-compat.js');
 
 const firebaseConfig = {
-  apiKey: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_API_KEY',
-  authDomain: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN',
-  projectId: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_PROJECT_ID',
-  storageBucket: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET',
-  messagingSenderId: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID',
-  appId: 'REPLACE_WITH_NEXT_PUBLIC_FIREBASE_APP_ID',
+  apiKey: 'AIzaSyD9awLeBrTEhl72hC7dfXKttYVii8_sOSs',
+  authDomain: 'talk-with-hisham-815b1.firebaseapp.com',
+  projectId: 'talk-with-hisham-815b1',
+  storageBucket: 'talk-with-hisham-815b1.firebasestorage.app',
+  messagingSenderId: '568661261985',
+  appId: '1:568661261985:web:afb05cbe5c6f97f3defae0',
 };
 
 if (!firebaseConfig.apiKey.startsWith('REPLACE_')) {
