@@ -11,6 +11,7 @@ import { useLanguageStore } from '@/stores/language-store';
 import { t } from '@/lib/i18n';
 import type { PrivateMessage } from '@/lib/types';
 import { sendEmail } from '@/lib/resend';
+import { ADMIN_EMAIL } from '@/lib/constants';
 
 export default function MyMessages() {
   const { locale } = useLanguageStore();
@@ -46,7 +47,7 @@ export default function MyMessages() {
       // Send email notification using Resend
       try {
         await sendEmail({
-          to: 'joybanglaghoraranda@gmail.com',
+          to: ADMIN_EMAIL,
           subject: `New Private Message from ${user.email || 'User'}`,
           html: `
             <h3>{t('inbox.email_new', locale)}</h3>
